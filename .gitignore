@@ -1,0 +1,32 @@
+# Submission folder & large/redundant archives
+NỘP/
+**/NỘP/
+**/IRL-7252-24127252.zip
+**/IRL-7252.gns3project
+
+# Course theory materials & personal study notes
+LÝ THUYẾT/
+**/LÝ THUYẾT/
+Tong_Hop_Cu_Phap_Cisco_IOS_Van_Dap.docx
+HUONG_DAN_DO_AN.md
+
+# Report drafts, backups & build scripts
+report/backup/
+report/*.py
+report/Bao-cao-IRL-7252.docx
+
+# Redundant GNS3 raw captures (already exported to root .pcapng)
+IRL-7252/project-files/captures/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Office temporary lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# OS metadata
+.DS_Store
+Thumbs.db

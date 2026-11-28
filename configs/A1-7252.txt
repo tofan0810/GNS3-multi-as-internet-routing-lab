@@ -1,0 +1,131 @@
+Building configuration...
+
+Current configuration : 1394 bytes
+!
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname A1-7252
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+memory-size iomem 5
+no ip icmp rate-limit unreachable
+ip cef
+!
+!
+!
+!
+no ip domain lookup
+!
+multilink bundle-name authenticated
+!
+!
+!
+key chain RIP_KEY
+ key 1
+   key-string KHOA_7252
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+archive
+ log config
+  hidekeys
+! 
+!
+!
+!
+ip tcp synwait-time 5
+!
+!
+!
+!
+interface Loopback0
+ ip address 10.172.52.1 255.255.255.255
+!
+interface Loopback1
+ ip address 10.172.152.1 255.255.255.192
+!
+interface FastEthernet0/0
+ ip address 10.72.52.1 255.255.255.252
+ ip rip authentication mode md5
+ ip rip authentication key-chain RIP_KEY
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ ip address 10.72.52.5 255.255.255.252
+ ip rip authentication mode md5
+ ip rip authentication key-chain RIP_KEY
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+router rip
+ version 2
+ network 10.0.0.0
+ no auto-summary
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+no cdp log mismatch duplex
+!
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ login
+!
+!
+end

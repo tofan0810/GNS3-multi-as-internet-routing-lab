@@ -1,0 +1,129 @@
+Building configuration...
+
+Current configuration : 1456 bytes
+!
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname D1-7252
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+memory-size iomem 5
+no ip icmp rate-limit unreachable
+ip cef
+!
+!
+!
+!
+no ip domain lookup
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+archive
+ log config
+  hidekeys
+! 
+!
+!
+!
+ip tcp synwait-time 5
+!
+track 1 rtr 1 reachability
+!
+!
+!
+!
+interface Loopback0
+ ip address 10.172.52.8 255.255.255.255
+!
+interface Loopback1
+ description LAN-D
+ ip address 10.172.152.193 255.255.255.192
+!
+interface FastEthernet0/0
+ description Link-L10-to-C1
+ ip address 10.72.52.38 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ description Link-L11-to-B2
+ ip address 10.72.52.42 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+ip route 0.0.0.0 0.0.0.0 10.72.52.37 track 1
+ip route 0.0.0.0 0.0.0.0 10.72.52.41 200
+!
+!
+no ip http server
+no ip http secure-server
+!
+ip sla 1
+ icmp-echo 10.72.52.37 source-interface FastEthernet0/0
+ frequency 5
+ip sla schedule 1 life forever start-time now
+no cdp log mismatch duplex
+!
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ login
+!
+!
+end

@@ -1,0 +1,140 @@
+Building configuration...
+
+Current configuration : 1870 bytes
+!
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname B1-7252
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+memory-size iomem 5
+no ip icmp rate-limit unreachable
+ip cef
+!
+!
+!
+!
+no ip domain lookup
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+archive
+ log config
+  hidekeys
+! 
+!
+!
+!
+ip tcp synwait-time 5
+!
+!
+!
+!
+interface Loopback0
+ ip address 10.172.52.4 255.255.255.255
+!
+interface FastEthernet0/0
+ description Link-L4-to-A2
+ ip address 10.72.52.14 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ description Link-L6-to-B2
+ ip address 10.72.52.21 255.255.255.252
+ ip ospf message-digest-key 1 md5 KHOA_7252
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ description Link-L8-to-B3
+ ip address 10.72.52.29 255.255.255.252
+ ip ospf message-digest-key 1 md5 KHOA_7252
+ duplex auto
+ speed auto
+!
+router ospf 1
+ router-id 10.172.52.4
+ log-adjacency-changes
+ area 0 authentication message-digest
+ network 10.72.52.21 0.0.0.0 area 0
+ network 10.72.52.29 0.0.0.0 area 0
+ network 10.172.52.4 0.0.0.0 area 0
+!
+router bgp 64752
+ no synchronization
+ bgp log-neighbor-changes
+ neighbor 10.72.52.13 remote-as 64652
+ neighbor 10.72.52.13 password KHOA_7252
+ neighbor 10.172.52.5 remote-as 64752
+ neighbor 10.172.52.5 update-source Loopback0
+ neighbor 10.172.52.5 next-hop-self
+ neighbor 10.172.52.6 remote-as 64752
+ neighbor 10.172.52.6 update-source Loopback0
+ neighbor 10.172.52.6 next-hop-self
+ no auto-summary
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+no cdp log mismatch duplex
+!
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ login
+!
+!
+end
